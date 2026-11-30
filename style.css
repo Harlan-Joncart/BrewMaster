@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; font-family: system-ui, sans-serif; background: #f7f3ea; color: #282218; }
+body { margin: 0; min-width: 320px; }
+main { max-width: 1100px; margin: auto; padding: 24px; }
+header { margin-bottom: 24px; }
+.eyebrow { color: #6e4211; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+h1 { color: #6e4211; margin: 0; }
+nav, form, .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 16px; }
+label { font-weight: 650; }
+input, textarea, button { padding: 12px; font: inherit; border-radius: 8px; }
+input, textarea { border: 1px solid #82755f; background: #fff; }
+textarea { flex: 1 1 100%; resize: vertical; }
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid #d6973b; outline-offset: 2px; }
+button { background: #6e4211; color: #fff; border: 0; cursor: pointer; }
+button[aria-pressed="true"] { background: #422708; box-shadow: inset 0 0 0 2px #d6973b; }
+button:disabled { opacity: .55; cursor: wait; }
+#statut { min-height: 28px; }
+#catalogue { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; }
+.carte { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px #28221812; overflow-wrap: anywhere; }
+.carte img { width: 100%; height: 180px; object-fit: contain; }
+.erreur { color: #a21a1a; font-weight: 700; }
+.hors-ligne { color: #66502f; }
+[hidden] { display: none !important; }
+@media (max-width: 520px) {
+  main { padding: 16px; }
+  form > label, form > input { flex: 1 1 100%; }
+  .actions > button, nav > button { flex: 1 1 auto; }
+}

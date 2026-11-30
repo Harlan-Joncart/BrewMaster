@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6e4211">
+  <meta name="description" content="Consultez et conservez votre catalogue de bières BrewMaster.">
+  <title>BrewMaster — Catalogue de bières</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Catalogue documentaire</p>
+      <h1>BrewMaster</h1>
+      <p>Retrouvez votre catalogue en ligne ou hors connexion.</p>
+    </header>
+
+    <nav aria-label="Navigation du catalogue">
+      <button id="vue-bibliotheque" type="button" aria-pressed="true">Mes bières</button>
+      <button id="vue-ajout" type="button" aria-pressed="false">Ajouter une bière</button>
+    </nav>
+
+    <form id="recherche-form" role="search">
+      <label for="nom">Rechercher dans le catalogue</label>
+      <input id="nom" name="nom" autocomplete="off" placeholder="Ex. : punk">
+      <button type="submit">Rechercher</button>
+    </form>
+
+    <form id="ajout-form" hidden>
+      <label for="nom-local">Nom de la bière</label>
+      <input id="nom-local" name="nom-local" autocomplete="off" required>
+      <label for="description-locale">Description</label>
+      <textarea id="description-locale" name="description-locale" rows="3" required></textarea>
+      <button type="submit">Enregistrer dans IndexedDB</button>
+    </form>
+
+    <div class="actions" aria-label="Actions du catalogue">
+      <button id="charger" type="button">Actualiser le catalogue</button>
+      <button id="aleatoire" type="button">Fiche au hasard</button>
+      <button id="installer" type="button" hidden>Installer BrewMaster</button>
+    </div>
+    <p id="statut" role="status" aria-live="polite"></p>
+    <section id="catalogue" aria-label="Fiches du catalogue"></section>
+  </main>
+</body>
+</html>
